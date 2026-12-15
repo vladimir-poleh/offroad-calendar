@@ -17,21 +17,19 @@ class Calendar extends Component {
 
     render() {
         const year = this.props.year;
-        const filter = this.props.filter.toLowerCase();
-        let events = this.props.events;
+        const selectedYear = year === '' ? null : Number(year);
+        const filter = this.props.filter.trim().toLowerCase();
+        const events = this.props.events.filter((event) => {
+            const matchesYear = selectedYear === null || event.start.year() === selectedYear;
+            const matchesSearch = !filter || (event.summary || '').toLowerCase().includes(filter);
 
-        if (year) {
-            events = events.filter((event) => event.start.year() === year);
-        }
-
-        if (filter) {
-            events = events.filter((event) => event.summary.toLowerCase().indexOf(filter) !== -1)
-        }
+            return matchesYear && matchesSearch;
+        });
 
         const nextEvents = events.filter(event => !event.started || event.current);
         this.nextEvent = nextEvents.length > 0 ? nextEvents[0] : null;
 
-        const calendarEvents = events.map((event) => <CalendarEvent key={event.etag} event={event} ref={this.eventRefs[event.etag] = React.createRef()} />);
+        const calendarEvents = events.map((event) => <CalendarEvent key={event.id} event={event} ref={this.eventRefs[event.id] = React.createRef()} />);
 
         return (
             <Paper sx={{ width: '100%', overflowX: 'auto' }}>
@@ -62,7 +60,7 @@ class Calendar extends Component {
 
     scrollToNextEvent() {
         if (this.nextEvent) {
-            this.eventRefs[this.nextEvent.etag].current.scrollTo();
+            this.eventRefs[this.nextEvent.id].current.scrollTo();
         }
     }
 }

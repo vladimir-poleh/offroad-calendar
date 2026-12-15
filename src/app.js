@@ -181,11 +181,12 @@ class App extends Component {
                         years.push(year);
                     }
                 }
+                years.sort((a, b) => b - a);
 
                 let year = '';
                 if (years.length > 0) {
                     const currentYear = moment().year();
-                    year = years.indexOf(currentYear) === -1 ? years[years.length - 1] : currentYear;
+                    year = years.indexOf(currentYear) === -1 ? years[0] : currentYear;
                 }
 
                 this.setState({ events: result, years: years, year: year });
@@ -210,7 +211,7 @@ class App extends Component {
         const end = moment(event.end.date || event.end.dateTime);
 
         return {
-            etag: event.etag,
+            id: event.id,
             calendarLink: event.htmlLink,
             summary: event.summary,
             description: event.description,
