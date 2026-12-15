@@ -1,25 +1,9 @@
 import React, { Component } from 'react';
-import TableRow from '@material-ui/core/TableRow';
-import TableCell from '@material-ui/core/TableCell';
-import RootRef from '@material-ui/core/RootRef';
-import { withStyles } from '@material-ui/core/styles';
-import red from '@material-ui/core/colors/red';
-import grey from '@material-ui/core/colors/grey';
-import green from '@material-ui/core/colors/green';
+import TableRow from '@mui/material/TableRow';
+import TableCell from '@mui/material/TableCell';
+import { red, grey, green } from '@mui/material/colors';
 import NewTabLink from './new-tab-link';
 import Utils from './utils';
-
-const styles = theme => ({
-    cancelled: {
-        backgroundColor: red[100]
-    },
-    started: {
-        backgroundColor: grey[100]
-    },
-    current: {
-        backgroundColor: green[100]
-    }
-});
 
 class CalendarEvent extends Component {
     constructor(props) {
@@ -29,15 +13,15 @@ class CalendarEvent extends Component {
     }
 
     render() {
-        const { classes, event } = this.props;
+        const { event } = this.props;
 
-        let className;
+        let backgroundColor;
         if (event.cancelled) {
-            className = classes.cancelled;
+            backgroundColor = red[100];
         } else if (event.current) {
-            className = classes.current;
+            backgroundColor = green[100];
         } else if (event.started) {
-            className = classes.started;
+            backgroundColor = grey[100];
         }
 
         let startDate = event.start.format('LL');
@@ -53,14 +37,12 @@ class CalendarEvent extends Component {
         const location = locationUrl ? <NewTabLink href={locationUrl} title={event.location} /> : '';
 
         return (
-            <RootRef rootRef={this.rootRef}>
-                <TableRow className={className}>
-                    <TableCell>{startDate}</TableCell>
-                    <TableCell>{summary}</TableCell>
-                    <TableCell>{location}</TableCell>
-                    <TableCell><NewTabLink href={event.calendarLink} title='Открыть' /></TableCell>
-                </TableRow>
-            </RootRef>
+            <TableRow ref={this.rootRef} sx={{ backgroundColor }}>
+                <TableCell>{startDate}</TableCell>
+                <TableCell>{summary}</TableCell>
+                <TableCell>{location}</TableCell>
+                <TableCell><NewTabLink href={event.calendarLink} title='Открыть' /></TableCell>
+            </TableRow>
         );
     }
 
@@ -69,4 +51,4 @@ class CalendarEvent extends Component {
     }
 }
 
-export default withStyles(styles)(CalendarEvent);
+export default CalendarEvent;

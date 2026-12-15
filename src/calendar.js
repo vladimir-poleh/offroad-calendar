@@ -1,22 +1,11 @@
 import React, { Component } from 'react';
-import Paper from '@material-ui/core/Paper';
-import Table from '@material-ui/core/Table';
-import TableHead from '@material-ui/core/TableHead';
-import TableBody from '@material-ui/core/TableBody';
-import TableRow from '@material-ui/core/TableRow';
-import TableCell from '@material-ui/core/TableCell';
-import { withStyles } from '@material-ui/core/styles';
+import Paper from '@mui/material/Paper';
+import Table from '@mui/material/Table';
+import TableHead from '@mui/material/TableHead';
+import TableBody from '@mui/material/TableBody';
+import TableRow from '@mui/material/TableRow';
+import TableCell from '@mui/material/TableCell';
 import CalendarEvent from './calendar-event'
-
-const styles = theme => ({
-    root: {
-        width: '100%',
-        overflowX: 'auto',
-    },
-    table: {
-        minWidth: 700,
-    },
-});
 
 class Calendar extends Component {
     constructor(props) {
@@ -27,8 +16,6 @@ class Calendar extends Component {
     }
 
     render() {
-        const { classes } = this.props;
-
         const year = this.props.year;
         const filter = this.props.filter.toLowerCase();
         let events = this.props.events;
@@ -44,11 +31,11 @@ class Calendar extends Component {
         const nextEvents = events.filter(event => !event.started || event.current);
         this.nextEvent = nextEvents.length > 0 ? nextEvents[0] : null;
 
-        const calendarEvents = events.map((event) => <CalendarEvent key={event.etag} event={event} innerRef={this.eventRefs[event.etag] = React.createRef()} />);
+        const calendarEvents = events.map((event) => <CalendarEvent key={event.etag} event={event} ref={this.eventRefs[event.etag] = React.createRef()} />);
 
         return (
-            <Paper className={classes.root}>
-                <Table className={classes.table}>
+            <Paper sx={{ width: '100%', overflowX: 'auto' }}>
+                <Table sx={{ minWidth: 700 }}>
                     <TableHead>
                         <TableRow>
                             <TableCell>Дата проведения</TableCell>
@@ -80,4 +67,4 @@ class Calendar extends Component {
     }
 }
 
-export default withStyles(styles)(Calendar);
+export default Calendar;

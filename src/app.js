@@ -1,12 +1,12 @@
 import React, { Component } from 'react';
-import AppBar from '@material-ui/core/AppBar';
-import Toolbar from '@material-ui/core/Toolbar';
-import Typography from '@material-ui/core/Typography';
-import InputBase from '@material-ui/core/InputBase';
-import SearchIcon from '@material-ui/icons/Search';
-import Select from '@material-ui/core/Select';
-import MenuItem from '@material-ui/core/MenuItem';
-import { withStyles } from '@material-ui/core/styles';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import InputBase from '@mui/material/InputBase';
+import SearchIcon from '@mui/icons-material/Search';
+import Select from '@mui/material/Select';
+import MenuItem from '@mui/material/MenuItem';
+import Box from '@mui/material/Box';
 import moment from 'moment';
 import Calendar from './calendar';
 import Utils from './utils';
@@ -14,10 +14,7 @@ import Utils from './utils';
 const CALENDAR_ID = 'dda9q2ui2pt8qerj9dk6t5npbo@group.calendar.google.com';
 const API_KEY = 'AIzaSyBjEOL_oeuRA5x2RB52NjvtHoucvjOEa3g';
 
-const styles = theme => ({
-    root: {
-        width: '100%',
-    },
+const styles = {
     appBar: {
         backgroundColor: '#cadceb',
         color: '#105289',
@@ -25,19 +22,9 @@ const styles = theme => ({
     grow: {
         flexGrow: 1,
     },
-    menuButton: {
-        marginLeft: -12,
-        marginRight: 20,
-    },
-    title: {
-        display: 'none',
-        [theme.breakpoints.up('sm')]: {
-            display: 'block',
-        },
-    },
-    search: {
+    search: (theme) => ({
         position: 'relative',
-        borderRadius: theme.shape.borderRadius,
+        borderRadius: `${theme.shape.borderRadius}px`,
         backgroundColor: theme.palette.common.white,
         marginLeft: 0,
         width: '100%',
@@ -45,8 +32,8 @@ const styles = theme => ({
             marginLeft: theme.spacing(1),
             width: 'auto',
         },
-    },
-    searchIcon: {
+    }),
+    searchIcon: (theme) => ({
         width: theme.spacing(5),
         height: '100%',
         position: 'absolute',
@@ -54,37 +41,37 @@ const styles = theme => ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-    },
-    inputRoot: {
+    }),
+    input: (theme) => ({
         color: 'inherit',
         width: '100%',
-    },
-    inputInput: {
-        paddingTop: theme.spacing(1),
-        paddingRight: theme.spacing(1),
-        paddingBottom: theme.spacing(1),
-        paddingLeft: theme.spacing(5),
-        transition: theme.transitions.create('width'),
-        width: '100%',
-        [theme.breakpoints.up('sm')]: {
-            width: 120,
-            '&:focus': {
-                width: 200,
+        '& .MuiInputBase-input': {
+            paddingTop: theme.spacing(1),
+            paddingRight: theme.spacing(1),
+            paddingBottom: theme.spacing(1),
+            paddingLeft: theme.spacing(5),
+            transition: theme.transitions.create('width'),
+            width: '100%',
+            [theme.breakpoints.up('sm')]: {
+                width: 120,
+                '&:focus': {
+                    width: 200,
+                },
             },
         },
-    },
-    yearControl: {
+    }),
+    yearControl: (theme) => ({
         color: 'inherit',
         paddingLeft: theme.spacing(1),
         margin: theme.spacing(1),
         minWidth: 120,
         backgroundColor: theme.palette.common.white,
-    },
-    container: {
+    }),
+    container: (theme) => ({
         marginTop: '64px',
         padding: theme.spacing(1),
-    }
-});
+    }),
+};
 
 class App extends Component {
     constructor(props) {
@@ -103,7 +90,6 @@ class App extends Component {
     }
 
     render() {
-        const { classes } = this.props;
         const { events, year, filter } = this.state;
 
         const content = events && events.length
@@ -114,11 +100,11 @@ class App extends Component {
 
         return (
             <div>
-                <AppBar position="fixed" className={classes.appBar}>
+                <AppBar position="fixed" sx={styles.appBar}>
                     <Toolbar>
                         <Typography variant="h6" color="inherit">Календарь</Typography>
                         <div>
-                            <Select className={classes.yearControl}
+                            <Select variant="standard" sx={styles.yearControl}
                                 value={this.state.year}
                                 onChange={this.handleYearChange}
                                 name="year"
@@ -128,25 +114,22 @@ class App extends Component {
                                 {years}
                             </Select>
                         </div>
-                        <div className={classes.grow} />
-                        <div className={classes.search}>
-                            <div className={classes.searchIcon}>
+                        <Box sx={styles.grow} />
+                        <Box sx={styles.search}>
+                            <Box sx={styles.searchIcon}>
                                 <SearchIcon />
-                            </div>
+                            </Box>
                             <InputBase
                                 placeholder="Поиск..."
-                                classes={{
-                                    root: classes.inputRoot,
-                                    input: classes.inputInput,
-                                }}
+                                sx={styles.input}
                                 onChange={this.handleSearchChange}
                             />
-                        </div>
+                        </Box>
                     </Toolbar>
                 </AppBar>
-                <div className={classes.container}>
+                <Box sx={styles.container}>
                     {content}
-                </div>
+                </Box>
             </div>
         );
     }
@@ -242,4 +225,4 @@ class App extends Component {
     }
 }
 
-export default withStyles(styles)(App);
+export default App;

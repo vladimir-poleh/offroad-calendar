@@ -1,8 +1,5 @@
 import React, { Component } from 'react';
-import Link from '@material-ui/core/Link';
-import { withStyles } from '@material-ui/core/styles';
-
-const styles = theme => ({});
+import Link from '@mui/material/Link';
 
 class NewTabLink extends Component {
     render() {
@@ -12,4 +9,4 @@ class NewTabLink extends Component {
     }
 }
 
-export default withStyles(styles)(NewTabLink);
+export default NewTabLink;
